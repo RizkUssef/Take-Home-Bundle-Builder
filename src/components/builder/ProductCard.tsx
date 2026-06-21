@@ -5,6 +5,7 @@ import QuantityStepper from "../ui/QuantityStepper";
 import Badge from "../ui/Badge";
 import { getAssetUrl } from "@/utils/assets";
 import type { Product } from "@/types/product";
+import PriceDisplay from "../ui/PriceDisplay";
 
 const ProductCard = ({ product }: { product: Product }) => {
   const [quantity, setQuantity] = useState(1);
@@ -53,12 +54,10 @@ const ProductCard = ({ product }: { product: Product }) => {
             value={quantity}
             onChange={setQuantity}
           />
-          <div className="price-display">
-            {product.compareAtPrice && (
-              <p className="price-original">${product.compareAtPrice}</p>
-            )}
-            <p className="price-current">${product.price}</p>
-          </div>
+          <PriceDisplay
+            compareAtPrice={product.compareAtPrice}
+            price={product.price}
+          />
         </div>
       </div>
     </div>
