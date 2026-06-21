@@ -6,22 +6,20 @@ interface ChevronProps {
 const Chevron = ({ direction = "down", className = "" }: ChevronProps) => {
   return (
     <svg
-      className={className}
-      width="12"
-      height="8"
-      viewBox="0 0 12 8"
+      className={`text-offer-bg cursor-pointer ${className}`}
+      width="10"
+      height="7"
+      viewBox="0 0 10 7"
       style={{
         transform: direction === "up" ? "rotate(180deg)" : "none",
         transition: "transform 0.2s ease",
       }}
       fill="none"
+      xmlns="http://www.w3.org/2000/svg"
     >
       <path
-        d="M1 1.5L6 6.5L11 1.5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        d="M4.93612 6.43039C4.73671 6.70956 4.32179 6.70956 4.12238 6.43038L0.0940185 0.790616C-0.142361 0.459682 0.0942017 -8.24842e-07 0.500887 -7.89289e-07L8.5577 -8.494e-08C8.96438 -4.93863e-08 9.20095 0.459687 8.96456 0.790621L4.93612 6.43039Z"
+        fill="#4E2FD2"
       />
     </svg>
   );
