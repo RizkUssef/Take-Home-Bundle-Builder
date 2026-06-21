@@ -1,0 +1,72 @@
+{
+  "review-products": {
+    "cameras": [
+      {
+        "id": "wyze-cam-v4",
+        "name": "Wyze Cam v4",
+        "image": "@/assets/Wyze Cam v4/Wyze.png",
+        "compareAtPrice": 35.98,
+        "price": 27.98,
+        "quantity": 1
+      },
+      {
+        "id": "wyze-cam-pan-v3",
+        "name": "Wyze Cam Pan v3",
+        "image": "@/assets/Wyze Cam Pan v3/Wyze pan.png",
+        "compareAtPrice": 39.98,
+        "price": 34.98,
+        "quantity": 1
+      }
+    ],
+    "sensors": [
+      {
+        "id": "wyze-sense-motion-sensor",
+        "name": "Wyze Sense Motion Sensor",
+        "image": "@/assets/review/Sensor.png",
+        "compareAtPrice": null,
+        "price": 59.98,
+        "quantity": 2
+      },
+      {
+        "id": "wyze-sense-hub",
+        "name": "Wyze Sense Hub (Required)",
+        "image": "@/assets/review/Hub.png",
+        "compareAtPrice": 29.92,
+        "price": "free",
+        "quantity": 1
+      }
+    ],
+    "accessories": [
+      {
+        "id": "wyze-microsd-card",
+        "name": "Wyze MicroSD Card (256GB)",
+        "image": "@/assets/review/Card.png",
+        "compareAtPrice": null,
+        "price": 41.96,
+        "quantity": 1
+      }
+    ],
+    "plans": [
+      {
+        "id": "cam-unlimited",
+        "name": "Cam Unlimited",
+        "subTitle": "Cam",
+        "tag": "Unlimited",
+        "image": "@/assets/icons/plan-logo.svg",
+        "compareAtPrice": "12.99/mo",
+        "price": "9.99/mo",
+        "quantity": null
+      }
+    ],
+    "shipping": [
+      {
+        "id": "shipping",
+        "name": "Fast Shipping",
+        "image": "@/assets/icons/shipping.svg",
+        "compareAtPrice": 5.99,
+        "price": "free",
+        "quantity": null
+      }
+    ]
+  }
+}
