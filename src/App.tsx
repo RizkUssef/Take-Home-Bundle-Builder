@@ -1,11 +1,12 @@
+import { Outlet } from 'react-router-dom'
 import './App.css'
 
 function App() {
 
   return (
-    <div>
-
-    </div>
+    <section className='flex justify-center items-center w-[90%] mx-auto'>
+      <Outlet />
+    </section>
   )
 }
 
