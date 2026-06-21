@@ -3,9 +3,16 @@ import Chevron from "../ui/Chevron";
 import type { Step } from "@/types/steps";
 import { getAssetUrl } from "@/utils/assets";
 import { useState } from "react";
+import StepsData from "@/data/products.json";
 
 const AccordionStep = ({ currentStep }: { currentStep: Step }) => {
   const [opened, setOpened] = useState(false);
+
+  const nextStep = StepsData.steps.find(
+    (step) => step.stepNumber === currentStep.stepNumber + 1
+  );
+  const nextBtnText = nextStep ? `Next: ${nextStep.title}` : "Finish Bundle";
+
   return (
     <div>
       {currentStep.status === "closed" && !opened ? (
@@ -65,12 +72,15 @@ const AccordionStep = ({ currentStep }: { currentStep: Step }) => {
           {opened && (
             <>
               <div className="products-list">
+                {currentStep.products.length === 0 && (
+                  <p className="text-center text-red-500">No products available</p>
+                )}
                 {currentStep.products.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}
               </div>
               <div className="btn-wrapper">
-                <button className="next-btn">Next: Choose your plan</button>
+                <button className="next-btn">{nextBtnText}</button>
               </div>
             </>
           )}
