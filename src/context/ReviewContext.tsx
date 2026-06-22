@@ -73,9 +73,6 @@ export const ReviewProvider = ({ children }: { children: React.ReactNode }) => {
     }
   };
 
-  // optional: keep saved copy in storage when reviewData changes is not automatic
-  // We keep save explicit (via saveReview) to match UX: user clicks Save to persist.
-
   return (
     <ReviewContext.Provider
       value={{ reviewData, toggleProduct, updateQuantity, getTotals, saveReview }}
