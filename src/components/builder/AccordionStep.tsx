@@ -2,13 +2,18 @@ import ProductCard from "./ProductCard";
 import Chevron from "../ui/Chevron";
 import type { Step } from "@/types/steps";
 import { getAssetUrl } from "@/utils/assets";
-import { useState } from "react";
 import StepsData from "@/data/products.json";
 import type { ReviewData } from "@/types/review";
 import { useReview } from "@/hooks/useReview";
 
-const AccordionStep = ({ currentStep, defaultOpen = false }: { currentStep: Step; defaultOpen?: boolean }) => {
-  const [opened, setOpened] = useState<boolean>(defaultOpen);
+type Props = {
+  currentStep: Step;
+  isOpen: boolean;
+  onToggle: () => void;
+  onOpenNext: () => void;
+};
+
+const AccordionStep = ({ currentStep, isOpen, onToggle, onOpenNext }: Props) => {
   const { reviewData } = useReview();
 
   const nextStep = StepsData.steps.find(
@@ -18,7 +23,7 @@ const AccordionStep = ({ currentStep, defaultOpen = false }: { currentStep: Step
 
   return (
     <div className="w-full">
-      {currentStep.status === "closed" && !opened ? (
+      {currentStep.status === "closed" && !isOpen ? (
         <div key={currentStep.id} className="w-full border-b border-steps-divider">
           <div
             className="flex flex-col  justify-center items-center gap-[15px]  w-full pb-[15px]"
@@ -36,12 +41,10 @@ const AccordionStep = ({ currentStep, defaultOpen = false }: { currentStep: Step
                 <h1 className="step-title">{currentStep.title}</h1>
               </div>
               <div
-                onClick={() => {
-                  setOpened(!opened);
-                }}
+                onClick={onToggle}
                 className="flex justify-between items-center gap-1"
               >
-                <Chevron direction={opened ? "up" : "down"} />
+                <Chevron direction={isOpen ? "up" : "down"} />
               </div>
             </div>
           </div>
@@ -49,7 +52,7 @@ const AccordionStep = ({ currentStep, defaultOpen = false }: { currentStep: Step
       ) : (
         <div
           key={currentStep.id}
-          className={`flex flex-col justify-center items-center gap-[15px] w-full ${opened ? "bg-steps-bg rounded-[10px] pb-[20px]" : "border-b border-steps-divider justify-center items-center gap-[15px] w-full pb-[15px]"}`}
+          className={`flex flex-col justify-center items-center gap-[15px] w-full ${isOpen ? "bg-steps-bg rounded-[10px] pb-[20px]" : "border-b border-steps-divider justify-center items-center gap-[15px] w-full pb-[15px]"}`}
         >
           <div className="w-full border-b border-steps-divider p-[10px]">
             <p className="step-label">Step {currentStep.stepNumber} of 4</p>
@@ -64,7 +67,7 @@ const AccordionStep = ({ currentStep, defaultOpen = false }: { currentStep: Step
               <h1 className="step-title">{currentStep.title}</h1>
             </div>
             <div
-              onClick={() => setOpened(!opened)}
+              onClick={onToggle}
               className="flex justify-between items-center gap-1"
             >
               <p className="selection-badge">
@@ -74,10 +77,10 @@ const AccordionStep = ({ currentStep, defaultOpen = false }: { currentStep: Step
                   return Array.isArray(list) ? list.length : 0;
                 })()}</span> selected
               </p>
-              <Chevron direction={opened ? "up" : "down"} />
+              <Chevron direction={isOpen ? "up" : "down"} />
             </div>
           </div>
-          {opened && (
+          {isOpen && (
             <>
               <div className="products-list">
                 {currentStep.products.length === 0 && (
@@ -90,7 +93,15 @@ const AccordionStep = ({ currentStep, defaultOpen = false }: { currentStep: Step
                 ))}
               </div>
               <div className="btn-wrapper">
-                <button className="next-btn">{nextBtnText}</button>
+                <button
+                  className="next-btn"
+                  onClick={() => {
+                    // close current and open next via parent callbacks
+                    onOpenNext();
+                  }}
+                >
+                  {nextBtnText}
+                </button>
               </div>
             </>
           )}
