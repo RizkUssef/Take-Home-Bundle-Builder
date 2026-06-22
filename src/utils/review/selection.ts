@@ -1,5 +1,3 @@
-import type { ReviewData } from "@/types/review";
-
 export const toggleInList = (
   list: any[],
   item: any,

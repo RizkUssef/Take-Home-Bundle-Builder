@@ -25,23 +25,29 @@ const ProductCard = ({
 
   const isSelected = useMemo(() => {
     const list = (reviewData as ReviewData)[category as keyof ReviewData] as { id: string }[] | undefined;
-    return !!list && list.some((p) => p.id === product.id);
-  }, [reviewData, category, product.id]);
+    const variantKey = `${product.id}::${selectedVariantId}`;
+    return !!list && list.some((p) => p.id === variantKey);
+  }, [reviewData, category, product.id, selectedVariantId]);
 
   const handleCardClick = () => {
-    toggleProduct(category as keyof ReviewData, product, quantity);
+    const variantKey = `${product.id}::${selectedVariantId}`;
+    const variantLabel = product.variants?.find((v) => v.id === selectedVariantId)?.label ?? selectedVariantId;
+    toggleProduct(category as keyof ReviewData, { ...product, id: variantKey, name: `${product.name} — ${variantLabel}` }, quantity);
   };
 
   const onQtyChange = (qty: number) => {
     setQuantity(qty);
+    const variantKey = `${product.id}::${selectedVariantId}`;
     if (isSelected) {
-      updateQuantity(category as keyof ReviewData, product.id, qty);
+      updateQuantity(category as keyof ReviewData, variantKey, qty);
     }
   };
 
   const list = (reviewData as ReviewData)[category as keyof ReviewData] as { id: string; quantity?: number }[] | undefined;
-  const found = list?.find((p) => p.id === product.id);
-  const displayedQuantity = found && typeof found.quantity === "number" ? found.quantity : quantity;
+  const variantKey = `${product.id}::${selectedVariantId}`;
+  const found = list?.find((p) => p.id === variantKey);
+  const initialVariantQty = product.initialQty?.[selectedVariantId] ?? 0;
+  const displayedQuantity = found && typeof found.quantity === "number" ? found.quantity : (quantity ?? initialVariantQty);
 
   return (
     <div

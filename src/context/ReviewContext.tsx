@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useState } from "react";
 import initialData from "@/data/review.json";
 import type { ReviewData } from "@/types/review";
 import { calculateTotals, toggleInList } from "@/utils/review";
@@ -16,14 +16,25 @@ type ReviewContextType = {
     quantity: number,
   ) => void;
   getTotals: () => { current: number; original: number };
+  saveReview: () => void;
 };
 
 const ReviewContext = createContext<ReviewContextType | undefined>(undefined);
 
 export const ReviewProvider = ({ children }: { children: React.ReactNode }) => {
-  const [reviewData, setReviewData] = useState<ReviewData>(
-    (initialData as any)["review-products"],
-  );
+  const STORAGE_KEY = "bundle_builder_saved";
+
+  const loadInitial = (): ReviewData => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) return JSON.parse(saved) as ReviewData;
+    } catch (e) {
+      // ignore
+    }
+    return (initialData as any)["review-products"];
+  };
+
+  const [reviewData, setReviewData] = useState<ReviewData>(loadInitial);
 
   const toggleProduct = (
     category: keyof ReviewData,
@@ -54,9 +65,20 @@ export const ReviewProvider = ({ children }: { children: React.ReactNode }) => {
 
   const getTotals = () => calculateTotals(reviewData);
 
+  const saveReview = () => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(reviewData));
+    } catch (e) {
+      // ignore
+    }
+  };
+
+  // optional: keep saved copy in storage when reviewData changes is not automatic
+  // We keep save explicit (via saveReview) to match UX: user clicks Save to persist.
+
   return (
     <ReviewContext.Provider
-      value={{ reviewData, toggleProduct, updateQuantity, getTotals }}
+      value={{ reviewData, toggleProduct, updateQuantity, getTotals, saveReview }}
     >
       {children}
     </ReviewContext.Provider>

@@ -7,8 +7,8 @@ import StepsData from "@/data/products.json";
 import type { ReviewData } from "@/types/review";
 import { useReview } from "@/hooks/useReview";
 
-const AccordionStep = ({ currentStep }: { currentStep: Step }) => {
-  const [opened, setOpened] = useState(false);
+const AccordionStep = ({ currentStep, defaultOpen = false }: { currentStep: Step; defaultOpen?: boolean }) => {
+  const [opened, setOpened] = useState<boolean>(defaultOpen);
   const { reviewData } = useReview();
 
   const nextStep = StepsData.steps.find(

@@ -41,7 +41,6 @@ const ProductDisplay = ({
         price={product.price}
         compareAtPrice={product.compareAtPrice}
       />
-      {/* <button onClick={onRemove} className="text-xs text-red-500 ml-2">Remove</button> */}
     </div>
   );
 };
