@@ -9,43 +9,45 @@ const AccordionStep = ({ currentStep }: { currentStep: Step }) => {
   const [opened, setOpened] = useState(false);
 
   const nextStep = StepsData.steps.find(
-    (step) => step.stepNumber === currentStep.stepNumber + 1
+    (step) => step.stepNumber === currentStep.stepNumber + 1,
   );
   const nextBtnText = nextStep ? `Next: ${nextStep.title}` : "Finish Bundle";
 
   return (
-    <div>
+    <div className="w-full">
       {currentStep.status === "closed" && !opened ? (
-        <div
-          key={currentStep.id}
-          className="flex flex-col border-b border-steps-divider justify-center items-center gap-[15px] w-[768px] pb-[15px]"
-        >
-          <div className="w-full border-b border-steps-divider p-[10px]">
-            <p className="step-label">Step {currentStep.stepNumber} of 4</p>
-          </div>
-          <div className="flex justify-between items-center w-full px-[10px]">
-            <div className="flex justify-between items-center gap-2">
-              <img
-                className="step-icon"
-                src={getAssetUrl(currentStep.icon)}
-                alt="Step icon"
-              />
-              <h1 className="step-title">{currentStep.title}</h1>
+        <div key={currentStep.id} className="w-full border-b border-steps-divider">
+          <div
+            // w-[768px]
+            className="flex flex-col  justify-center items-center gap-[15px]  w-full pb-[15px]"
+          >
+            <div className="w-full border-b border-steps-divider p-[10px]">
+              <p className="step-label">Step {currentStep.stepNumber} of 4</p>
             </div>
-            <div
-              onClick={() => {
-                setOpened(!opened);
-              }}
-              className="flex justify-between items-center gap-1"
-            >
-              <Chevron direction={opened ? "up" : "down"} />
+            <div className="flex justify-between items-center w-full px-[10px]">
+              <div className="flex justify-between items-center gap-2">
+                <img
+                  className="step-icon"
+                  src={getAssetUrl(currentStep.icon)}
+                  alt="Step icon"
+                />
+                <h1 className="step-title">{currentStep.title}</h1>
+              </div>
+              <div
+                onClick={() => {
+                  setOpened(!opened);
+                }}
+                className="flex justify-between items-center gap-1"
+              >
+                <Chevron direction={opened ? "up" : "down"} />
+              </div>
             </div>
           </div>
         </div>
       ) : (
         <div
           key={currentStep.id}
-          className={`flex flex-col justify-center items-center gap-[15px] w-[768px] ${opened ? "bg-steps-bg rounded-[10px] pb-[20px]" : "border-b border-steps-divider justify-center items-center gap-[15px] w-[768px] pb-[15px]"}`}
+          className={`flex flex-col justify-center items-center gap-[15px] w-full ${opened ? "bg-steps-bg rounded-[10px] pb-[20px]" : "border-b border-steps-divider justify-center items-center gap-[15px] w-full pb-[15px]"}`}
         >
           <div className="w-full border-b border-steps-divider p-[10px]">
             <p className="step-label">Step {currentStep.stepNumber} of 4</p>
@@ -73,7 +75,9 @@ const AccordionStep = ({ currentStep }: { currentStep: Step }) => {
             <>
               <div className="products-list">
                 {currentStep.products.length === 0 && (
-                  <p className="text-center text-red-500">No products available</p>
+                  <p className="text-center text-red-500">
+                    No products available
+                  </p>
                 )}
                 {currentStep.products.map((product) => (
                   <ProductCard key={product.id} product={product} />

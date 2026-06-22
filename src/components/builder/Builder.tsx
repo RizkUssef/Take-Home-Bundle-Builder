@@ -4,7 +4,8 @@ import type { Step } from "@/types/steps";
 
 const Builder = () => {
   return (
-    <div className="flex flex-col justify-center items-center gap-[13px]">
+    <div className="flex flex-col justify-center items-center w-full gap-[13px] mt-[31px]">
+      <h1 className="text-center text-steps-heading lg:hidden builder-title">Let’s get started!</h1>
       {(Steps.steps as unknown as Step[]).map((step) => (
         <AccordionStep key={step.id} currentStep={step} />
       ))}

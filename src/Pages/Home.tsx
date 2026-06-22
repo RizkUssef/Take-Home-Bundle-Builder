@@ -3,7 +3,7 @@ import Review from "@/components/review/Review";
 
 const Home = () => {
   return (
-    <div className="flex gap-10 py-20 mx-auto">
+    <div className="flex flex-col lg:flex-row xl:flex-col lg:gap-10 lg:py-20 w-full mx-auto">
       <Builder />
       <Review />
     </div>

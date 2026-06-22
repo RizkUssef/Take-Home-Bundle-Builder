@@ -3,7 +3,7 @@ import Stamp from "@/assets/stamp/stamp.png";
 const TotalPrice = () => {
   return (
     <div className="flex justify-between items-center">
-      <div className="flex justify-center items-center md:w-[78px]">
+      <div className="flex justify-center items-center w-[78px]">
         <img src={Stamp} alt="the stamp image" />
       </div>
       <div className="flex flex-col gap-2 items-end">

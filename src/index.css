@@ -152,6 +152,16 @@ body {
 }
 
 /* Layout & Navigation Component Classes */
+.builder-title {
+  color: var(--color-steps-heading);
+  font-weight: 800;
+  font-style: ☞;
+  font-size: 31.88px;
+  line-height: 110.00000000000001%;
+  letter-spacing: -0.06px;
+  text-align: center;
+  vertical-align: middle;
+}
 .step-label {
   font-weight: 400;
   color: var(--color-steps-label);
@@ -455,7 +465,7 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  padding: 11px 0px;
+  
   background-color: var(--color-review-card-bg);
 }
 .review-stepper-button {

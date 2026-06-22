@@ -4,7 +4,7 @@ import './App.css'
 function App() {
 
   return (
-    <section className='flex justify-center items-center w-[90%] mx-auto'>
+    <section className='flex justify-center items-center w-full mx-auto'>
       <Outlet />
     </section>
   )

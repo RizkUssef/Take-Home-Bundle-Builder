@@ -22,7 +22,7 @@ const ProductDisplay = ({
 }) => {
   const [quantity, setQuantity] = useState<number>(product?.quantity);
   return (
-    <div className="review-product-display">
+    <div className="review-product-display lg:py-[11px] p-0">
       <ProductDetails image={product.image} title={product.name} className={`${product.name === "Cam Unlimited" ? "!bg-transparent !border-0 !min-w-5 !w-5" : ""}`} />
       {quantity && (
         <ReviewQuantityStepper value={quantity} onChange={setQuantity} />
