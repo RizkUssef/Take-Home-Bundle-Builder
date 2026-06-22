@@ -7,7 +7,7 @@ const ReviewPriceDisplay = ({ compareAtPrice, price }: ReviewPriceDisplayProps) 
   return (
     <div className="review-price-display">
       {compareAtPrice && <p className="review-price-original">${compareAtPrice}</p>}
-      <p className="review-price-current">${price}</p>
+      <p className={`review-price-current ${price === "free" ? "uppercase" : ""}`}>${price}</p>
     </div>
   );
 };
