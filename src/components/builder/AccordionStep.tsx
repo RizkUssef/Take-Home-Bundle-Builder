@@ -4,9 +4,12 @@ import type { Step } from "@/types/steps";
 import { getAssetUrl } from "@/utils/assets";
 import { useState } from "react";
 import StepsData from "@/data/products.json";
+import type { ReviewData } from "@/types/review";
+import { useReview } from "@/hooks/useReview";
 
 const AccordionStep = ({ currentStep }: { currentStep: Step }) => {
   const [opened, setOpened] = useState(false);
+  const { reviewData } = useReview();
 
   const nextStep = StepsData.steps.find(
     (step) => step.stepNumber === currentStep.stepNumber + 1,
@@ -65,7 +68,11 @@ const AccordionStep = ({ currentStep }: { currentStep: Step }) => {
               className="flex justify-between items-center gap-1"
             >
               <p className="selection-badge">
-                <span>2</span> selected
+                <span>{(() => {
+                  const key = currentStep.id as keyof ReviewData;
+                  const list = reviewData[key] as unknown as any[] | undefined;
+                  return Array.isArray(list) ? list.length : 0;
+                })()}</span> selected
               </p>
               <Chevron direction={opened ? "up" : "down"} />
             </div>
@@ -79,7 +86,7 @@ const AccordionStep = ({ currentStep }: { currentStep: Step }) => {
                   </p>
                 )}
                 {currentStep.products.map((product) => (
-                  <ProductCard key={product.id} product={product} />
+                  <ProductCard key={product.id} product={product} category={currentStep.id} />
                 ))}
               </div>
               <div className="btn-wrapper">

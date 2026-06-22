@@ -1,7 +1,8 @@
 import ProductList from "./ProductList";
-import reviewData from "@/data/review.json";
 import TotalPrice from "./TotalPrice";
 import Checkout from "./Checkout";
+import { useReview } from "@/hooks/useReview";
+
 
 const Review = () => {
   return (
@@ -16,7 +17,7 @@ const Review = () => {
               matters most safe.
             </p>
           </div>
-          <ProductList reviewData={reviewData["review-products"]} />
+          <ProductList reviewData={useReview().reviewData} />
         </div>
       </div>
       <div className="w-full xl:w-[486px]">

@@ -1,6 +1,11 @@
 import Stamp from "@/assets/stamp/stamp.png";
+import { useReview } from "@/hooks/useReview";
 
 const TotalPrice = () => {
+  const { getTotals } = useReview();
+  const totals = getTotals();
+  const fmt = (v: number) => `$${v.toFixed(2)}`;
+
   return (
     <div className="flex justify-between items-center xl:flex-col xl:gap-[16px]">
       <div className="flex items-center justify-between gap-[25px]">
@@ -20,8 +25,8 @@ const TotalPrice = () => {
           <p className="low-badge">as low as $19.19/mo</p>
         </div>
         <div className="flex justify-between items-center gap-2">
-          <p className="original-total-price">$238.81</p>
-          <p className="current-total-price">$187.89</p>
+          <p className="original-total-price">{fmt(totals.original)}</p>
+          <p className="current-total-price">{fmt(totals.current)}</p>
         </div>
       </div>
     </div>

@@ -19,7 +19,7 @@ const ProductList = ({ reviewData }: { reviewData: ReviewData }) => {
             <p className="review-stepper-value">{category}</p>
           )}
           {products.map((product) => (
-            <ProductDisplay key={product.id} product={product} />
+            <ProductDisplay key={product.id} product={product} category={category as keyof ReviewData} />
           ))}
         </div>
       ))}
