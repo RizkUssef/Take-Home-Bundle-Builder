@@ -5,7 +5,7 @@ interface ReviewPriceDisplayProps {
 
 const ReviewPriceDisplay = ({ compareAtPrice, price }: ReviewPriceDisplayProps) => {
   return (
-    <div className="review-price-display">
+    <div className="review-price-display flex-col xl:flex-row">
       {compareAtPrice && <p className="review-price-original">${compareAtPrice}</p>}
       <p className={`review-price-current ${price === "free" ? "uppercase" : ""}`}>${price}</p>
     </div>

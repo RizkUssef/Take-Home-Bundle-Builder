@@ -18,7 +18,6 @@ const AccordionStep = ({ currentStep }: { currentStep: Step }) => {
       {currentStep.status === "closed" && !opened ? (
         <div key={currentStep.id} className="w-full border-b border-steps-divider">
           <div
-            // w-[768px]
             className="flex flex-col  justify-center items-center gap-[15px]  w-full pb-[15px]"
           >
             <div className="w-full border-b border-steps-divider p-[10px]">

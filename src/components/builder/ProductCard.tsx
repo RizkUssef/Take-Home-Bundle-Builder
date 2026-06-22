@@ -17,9 +17,9 @@ const ProductCard = ({ product }: { product: Product }) => {
   return (
     <div
       onClick={() => setSelected(!selected)}
-      className={`product-card ${selected ? "product-card--selected" : ""}`}
+      className={`product-card flex-row min-w-[361.5px] max-w-[361.5px] xl:flex-col xl:min-w-[224.6px] xl:max-w-[224.6px] xl:h-[331px] ${selected ? "product-card--selected" : ""}`}
     >
-      <div className="product-card-image">
+      <div className="product-card-image w-[101px]  xl:w-full">
         {product.badge && <Badge text={product.badge} />}
         <img
           className="w-full h-full object-contain"
