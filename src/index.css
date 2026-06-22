@@ -229,9 +229,6 @@ body {
 }
 
 .product-card-image {
-  /* width: 101px;
-  min-width: 101px;
-  max-width: 101px; */
   height: 137px;
   opacity: 1;
   border-radius: 5px;
@@ -465,9 +462,26 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-
   background-color: var(--color-review-card-bg);
 }
+
+.cam-text,
+.unlimited-text {
+  font-weight: 700;
+  font-size: 20px;
+  leading-trim: NONE;
+  line-height: 100%;
+  letter-spacing: -0.2%;
+}
+
+.cam-text {
+  color: #000000;
+}
+
+.unlimited-text {
+  color: var(--color-review-card-price-current);
+}
+
 .review-stepper-button {
   display: flex;
   flex-direction: row;
@@ -623,7 +637,7 @@ body {
   vertical-align: middle;
   color: var(--color-text-primary);
 }
-.free-desc{
+.free-desc {
   font-weight: 400;
   font-size: 14px;
   line-height: 120%;
